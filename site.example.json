@@ -1,0 +1,17 @@
+{
+  "format": "flint2-reference-v1",
+  "reference": {"device": "GL-MT6000", "firmware": "4.11.5", "openwrt": "21.02", "firewall": "fw3", "openclash": "0.48.002", "mihomo": "1.19.36"},
+  "wan": {"mode": "dhcp", "upstream_cidr": null},
+  "zones": {
+    "main": {"bridge_hint": "br-lan", "example_cidr": "192.168.50.0/24", "ssid": null, "tcp_default": "A"},
+    "guest": {"bridge_hint": "br-guest", "example_cidr": "192.168.60.0/24", "ssid": null, "tcp_default": "B", "regional_direct": ["CN domains", "CN IP"]}
+  },
+  "channels": {
+    "A": {"local": "127.0.0.1:17891", "relay_alias": null, "remote_loopback_port": 17890, "proxy_protocol": null, "expected_exit_ref": null, "allowed_group_members": ["A-local","REJECT"]},
+    "B": {"local": "127.0.0.1:17889", "relay_alias": null, "remote_loopback_port": 17888, "proxy_protocol": null, "expected_exit_ref": null, "allowed_group_members": ["B-local","REJECT"]}
+  },
+  "dns": {"mode": "fake-ip", "dnsmasq_forward": "127.0.0.1#7874", "noresolv": true, "approved_upstreams": null, "direct_exceptions": []},
+  "transparent_ports": {"tcp_redir": 7892, "udp_tproxy": 7895},
+  "openclash": {"filter_aaaa_dns": 1, "disable_udp_quic": 1, "router_self_proxy": 0},
+  "guard": {"ipv6_downstream": false, "hfo": false, "wed": false, "native_wan_forward": false, "unapproved_udp": "REJECT", "unmatched": "REJECT"}
+}

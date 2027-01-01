@@ -1,5 +1,7 @@
 # Flint 2 二级路由实践
 
+**交给 Agent**：先读 [AGENTS.md](AGENTS.md)，按 [复现实操](replicate.md) 和 [站点参数](site.example.json) 做只读差异检查，最后填写 [验收表](verification.md)。示例不含可用节点，请在本地补齐参数。
+
 保留家庭主路由，用 Flint 2 为两个网段提供不同的网络出口。验收的关键是指定路径失效时能否阻止未经许可的直连。
 
 **2027-01-01 版** · 参考 GL-MT6000、原厂 OpenWrt 21.02 系固件、fw3/iptables、OpenClash 0.48.002 与 Mihomo 1.19.36。不同版本以实际生成规则为准。本文不包含节点或安装脚本。
